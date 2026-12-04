@@ -17,6 +17,22 @@ if (Number.isNaN(port) || port <= 0) {
 
 const basePath = process.env.BASE_PATH ?? '/';
 
+const isReplit = process.env.REPL_ID !== undefined;
+
+// Bind to loopback and keep Vite's Host-header check unless running in a
+// hosted Replit workspace, whose proxy needs 0.0.0.0 and its own domains.
+const host = isReplit ? '0.0.0.0' : '127.0.0.1';
+
+const allowedHosts = isReplit
+  ? [
+      '.replit.dev',
+      ...[process.env.REPLIT_DEV_DOMAIN, process.env.REPLIT_DOMAINS]
+        .flatMap((value) => value?.split(',') ?? [])
+        .map((domain) => domain.trim())
+        .filter(Boolean),
+    ]
+  : [];
+
 export default defineConfig({
   base: basePath,
   plugins: [
@@ -28,7 +44,7 @@ export default defineConfig({
     react(),
     runtimeErrorOverlay(),
     ...(process.env.NODE_ENV !== 'production' &&
-    process.env.REPL_ID !== undefined
+    isReplit
       ? [
           await import('@replit/vite-plugin-cartographer').then((m) =>
             m.cartographer({
@@ -69,15 +85,12 @@ export default defineConfig({
   server: {
     port,
     strictPort: true,
-    host: '0.0.0.0',
-    allowedHosts: true,
-    fs: {
-      strict: false,
-    },
+    host,
+    allowedHosts,
   },
   preview: {
     port,
-    host: '0.0.0.0',
-    allowedHosts: true,
+    host,
+    allowedHosts,
   },
 });
