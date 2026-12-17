@@ -31,4 +31,4 @@ Drag the per-benchmark **weight sliders**, then zero a saturated task and raise 
 
 ## Recap
 
-The central idea is **Benchmark design**. The implementation detail matters because it changes what the model can learn, how much memory or compute the system needs, or how confidently we can interpret its behavior. Keep the equation visible, name the controlled variables, and treat every benchmark or safeguard as part of the model’s operating definition.
+The central idea is **benchmark design**: a score is a function of the task, the data, the prompt, the metric, and the baseline. Leakage and repeated tuning fold the test set into training, and one average can hide a failing slice. The next lesson is **calibration** — whether a stated probability matches how often the model is actually right.

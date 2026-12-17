@@ -31,4 +31,4 @@ Drag **occupancy** (active slots) first, then **mean remaining tokens** and **ar
 
 ## Recap
 
-The central idea is **continuous batching**: when a short request finishes, its slot can admit a new one instead of sitting idle until the longest request in a static batch completes. Occupancy, remaining tokens, and arrival rate are different knobs — throughput tracks occupied slots, while p50/p99 tell you whether packing the batch is costing tail latency.
+The central idea is **continuous batching**: when a short request finishes, its slot can admit a new one instead of sitting idle until the longest request in a static batch completes. Occupancy, remaining tokens, and arrival rate are different knobs — throughput tracks occupied slots, while p50/p99 tell you whether packing the batch is costing tail latency. The next lesson is **paged attention** — how the KV cache for those uneven requests is stored in reusable blocks.

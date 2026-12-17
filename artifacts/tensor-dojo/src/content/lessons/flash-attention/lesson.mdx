@@ -79,4 +79,4 @@ Three things to internalize.
 
 Three takeaways. **Flash attention is a memory-access optimization, not an algorithmic one** — the math is identical to textbook softmax-attention. **Tile-based computation with an online softmax keeps the entire score matrix off HBM**, reducing memory traffic from $O(n^2)$ to $O(n \cdot d)$. **It is the kernel modern LLMs run inside** — every production attention implementation since 2023 uses flash or a variant, and the existence of 32k+ context models is downstream of it.
 
-The block now has attention sized for cache (GQA) and a kernel that doesn't choke on long context (flash). The next question is the structural one we've been deferring: how do you stack a dozen of these blocks deep without the gradients collapsing? That's residual connections and layer norm, two ideas that always travel together.
+The block now has attention sized for cache (GQA) and a kernel that doesn't choke on long context (flash). The next lesson keeps the kernel and cuts the pattern: **sliding-window attention** lets each token read only the last $w$ tokens. Residuals and layer norm, the pieces that let you stack those blocks, come after that.

@@ -31,4 +31,4 @@ Turn **checkpointing** on, then drag **stack depth N**. Activation checkpointing
 
 ## Recap
 
-The central idea is **ZeRO and FSDP**. The implementation detail matters because it changes what the model can learn, how much memory or compute the system needs, or how confidently we can interpret its behavior. Keep the equation visible, name the controlled variables, and treat every benchmark or safeguard as part of the model’s operating definition.
+The central idea is **ZeRO and FSDP**: Adam's moments can dwarf the weights, so copying parameters, gradients, and optimizer state onto every rank wastes the memory distribution was meant to free. Sharding keeps one logical model and gathers a shard when a step needs it. The next lesson leaves training for serving: **continuous batching**.

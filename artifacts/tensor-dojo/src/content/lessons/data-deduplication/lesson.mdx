@@ -31,4 +31,4 @@ Drag the **training-set size** slider and watch train vs test loss. Extra unique
 
 ## Recap
 
-The central idea is **Data deduplication**. The implementation detail matters because it changes what the model can learn, how much memory or compute the system needs, or how confidently we can interpret its behavior. Keep the equation visible, name the controlled variables, and treat every benchmark or safeguard as part of the model’s operating definition.
+The central idea is **data deduplication**: a copied document adds storage and almost no new information, so the number of effective examples is at most the raw count. Exact hashes catch identical text; shingles or embeddings catch near-copies. The next lesson is **context length** — once the tokens are distinct, how far each one is allowed to look.

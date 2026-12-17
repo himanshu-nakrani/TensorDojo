@@ -1,20 +1,22 @@
-# [Project name]
+# TensorDojo
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+Learn how LLMs work by manipulating them: 80 interactive lessons across 10 tracks, stored on the device, with no account.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
+- `pnpm --filter @workspace/tensor-dojo run dev` — TensorDojo Vite app (port 5173, or `$PORT`)
+- `pnpm --filter @workspace/api-server run dev` — optional health-only API stub (port 5000); the lesson app does not call it
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
 - `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+- The lesson app has no required env. `DATABASE_URL` is only for the unused API stub's Drizzle schema.
 
 ## Stack
 
+- The product is the Vite + React SPA in `artifacts/tensor-dojo`. The Express API and Postgres schema below are an unused stub.
 - pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
+- API stub: Express 5
 - DB: PostgreSQL + Drizzle ORM
 - Validation: Zod (`zod/v4`), `drizzle-zod`
 - API codegen: Orval (from OpenAPI spec)
@@ -22,8 +24,8 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Where things live
 
-- `artifacts/tensor-dojo/` — the Tensor Dojo web app (Vite + React + MDX): 58 lessons in `src/content/lessons/<slug>/lesson.mdx`, interactives registered per-lesson via `src/lib/lesson-manifest.ts`
-- Theme source of truth: `artifacts/tensor-dojo/src/index.css` — all colors are RGB-triplet CSS tokens on `:root` / `:root.dark` ("Humanist Clarity": IBM Plex Sans/Mono, slate palette, blue accent, inverted dark code blocks). Fonts load in `index.html`; `--font-sans`/`--font-mono` are defined in `index.css` and consumed by `tailwind.config.ts`
+- `artifacts/tensor-dojo/` — the Tensor Dojo web app (Vite + React + MDX): 80 lessons in 10 tracks under `src/content/lessons/<slug>/lesson.mdx`. Reading order is `TRACKS` in `src/lib/lessons-meta.ts`. Interactives are registered per lesson in `src/lib/lesson-manifest.ts`.
+- Theme source of truth: `artifacts/tensor-dojo/src/index.css` — RGB-triplet CSS tokens on `:root` / `:root.dark`. Prose is Atkinson Hyperlegible; labels and readouts are IBM Plex Mono. Fonts load in `index.html`. `--accent` marks controls the reader can move; `--accent-2` marks navigation and progress.
 
 ## Architecture decisions
 

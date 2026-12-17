@@ -31,4 +31,4 @@ Drag the **fine-tune dataset-size** slider in the Data Budget Lab and compare sc
 
 ## Recap
 
-The central idea is **Data pipelines**. The implementation detail matters because it changes what the model can learn, how much memory or compute the system needs, or how confidently we can interpret its behavior. Keep the equation visible, name the controlled variables, and treat every benchmark or safeguard as part of the model’s operating definition.
+The central idea is **data pipelines**: the trainer sees a stream of token IDs, and the tokens in a batch are the sequence count times the sequence length. Double the length and hold the count fixed, and the token budget doubles. The next lesson is **data mixtures** — which domains those tokens are drawn from.

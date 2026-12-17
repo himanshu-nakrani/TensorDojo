@@ -31,4 +31,4 @@ Drag a **Q** tip and watch its row of softmax weights. Attention weights are sta
 
 ## Recap
 
-The central idea is **Interpretability**. The implementation detail matters because it changes what the model can learn, how much memory or compute the system needs, or how confidently we can interpret its behavior. Keep the equation visible, name the controlled variables, and treat every benchmark or safeguard as part of the model’s operating definition.
+The central idea is **interpretability**: a logit is the unembedding of a final hidden state, and an attention weight is one clue on that path, not the cause. Changing an activation and measuring the logit is what separates a picture from a mechanism. The next lesson is **multimodal transformers** — the same stack, once image patches and audio frames have been projected into it.

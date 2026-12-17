@@ -31,4 +31,4 @@ Drag the **model confidence** slider below 1 (flatten) then above 1 (sharpen) an
 
 ## Recap
 
-The central idea is **Calibration**. The implementation detail matters because it changes what the model can learn, how much memory or compute the system needs, or how confidently we can interpret its behavior. Keep the equation visible, name the controlled variables, and treat every benchmark or safeguard as part of the model’s operating definition.
+The central idea is **calibration**: when the model says $0.8$, about 80% of those cases should be correct. Accuracy only checks the top class; calibration checks the forecast, and the forecast can drift when the data shifts. The next lesson is **hallucination and grounding** — a fluent sentence can still be unsupported.

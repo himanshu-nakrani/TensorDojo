@@ -31,4 +31,4 @@ Drag **max position** to stretch the plot, then step the **dimension index** to 
 
 ## Recap
 
-The central idea is **Context length**. The implementation detail matters because it changes what the model can learn, how much memory or compute the system needs, or how confidently we can interpret its behavior. Keep the equation visible, name the controlled variables, and treat every benchmark or safeguard as part of the model’s operating definition.
+The central idea is **context length**: full self-attention builds an $n \times n$ score matrix, so doubling $n$ quadruples the pairwise work even when the weights stay fixed. A longer window buys reach and bills memory. The next lesson is **distributed data parallel** — the same step, copied across workers that share one gradient.
