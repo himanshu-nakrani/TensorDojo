@@ -1,8 +1,12 @@
 # Sim components
 
 Each lesson's centerpiece is a React component in this directory.
-They are client components (`'use client'`) and import their math
-from `lib/math/`.
+The app is a Vite SPA, so these files do not use `'use client'`.
+They import their math from `lib/math/`.
+
+There are 98 exported composer functions in this directory, one or
+more per lesson. The file list is the inventory; the sample below is
+only the earliest figures.
 
 - `primitives/` — small reusable visual primitives:
   - `SimFrame` (the standard sim card: border, padding, title row,
@@ -27,8 +31,9 @@ from `lib/math/`.
   - `ResidualStackExplorer`, `LayerNormViz` — residuals + layernorm
   - `BlockPipeline`, `BlockDepth` — the transformer block capstone
 
-Conventions: every interactive takes a `preset` prop, uses `useMemo`
-for derived state, and wraps in `<SimFrame title=...>`. Use the
+Conventions: wrap the figure in `<SimFrame title=...>`. Some early
+figures take a `preset` prop; later ones own their state. Use `useMemo`
+for derived values. Use the
 `onReset` shorthand for a single muted Reset button; use
 `headerAction={...}` when the title row needs toggle pills, a
 segmented control, or multiple buttons.

@@ -85,4 +85,4 @@ Three things to internalize.
 
 Three takeaways. **Perplexity is exp of the cross-entropy the model trained on** — exact, intrinsic, useful during pretraining, weakly correlated with downstream utility. **Benchmarks measure narrow capability slices**, and the composite "best model" rank depends on which benchmarks you weight. **Both have known failure modes** — perplexity is shallow, benchmarks saturate and leak — and the field's response is a treadmill of new metrics.
 
-That's the measurement infrastructure the rest of the curriculum implicitly relied on. The next and final lesson is the one this measurement infrastructure made possible at all: how the model learns from a *preference* signal instead of a label, the way the assistant flavor of every modern LLM is actually trained.
+That's the measurement infrastructure the rest of the curriculum relies on. The next lesson is **instruction tuning and RLHF** — how a pretrained model learns from a preference signal instead of a next-token label. DPO, which drops the reward model, is the lesson after that. Neither one ends the curriculum.

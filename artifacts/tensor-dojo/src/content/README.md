@@ -1,7 +1,7 @@
 # Content Directory
 
-All lesson content for TensorDojo. 31 lessons across 8 tracks, served
-by the Next.js routes in `app/lessons/[slug]/`.
+All lesson content for TensorDojo. **80 lessons across 10 tracks**, served
+by the Vite + React routes in `src/App.tsx` (`/lessons/:slug`).
 
 ## Structure
 
@@ -11,12 +11,14 @@ content/
 │   └── graph.yaml       # Concept graph (used by /map): nodes + edges
 └── lessons/
     └── <slug>/
-        ├── meta.ts         # { slug, title, summary, minutes, order }
-        ├── lesson.mdx      # MDX body — prose + KaTeX + <Callout>/<MathCode>
+        ├── meta.ts          # { slug, title, summary, minutes, order }
+        ├── lesson.mdx       # MDX body — prose + KaTeX + <Callout>/<MathCode>/<Check>
         └── interactives.tsx # Registers Workbench items: { id, title, Component, ... }
 ```
 
-Track grouping lives in `lib/lessons-meta.ts` (`TRACKS`). Reading order is `TRACKS.flatMap(t => t.slugs)`.
+Track grouping and reading order live in `lib/lessons-meta.ts` (`TRACKS`).
+`readingOrder()` is `TRACKS.flatMap(t => t.slugs)`. That sequence is what
+prev/next, the lesson index, and the "01/80" header use.
 
 ## Per-lesson files
 
@@ -28,20 +30,23 @@ export const meta = {
   title: 'Softmax: turning scores into a distribution',
   summary: 'Models emit raw numbers. A probability distribution needs ...',
   minutes: 8,
-  order: 3,
+  order: 4,
 } as const;
 ```
 
-- `order` is the global reading order, contiguous `1..31`.
-- `minutes` is the reading-time estimate shown in the lesson header (6–10 min for most lessons).
+- `order` is informational. Do not treat it as the displayed lesson number,
+  and do not renumber later lessons when you insert one. Put the slug in
+  the right `TRACKS` entry instead.
+- `minutes` is the reading-time estimate shown in the lesson header.
 
 ### `lesson.mdx`
 
-Standard MDX with two components imported at the top:
+Standard MDX. Import the components you use at the top:
 
 ```mdx
 import { MathCode } from '@/components/lesson/MathCode';
 import { Callout } from '@/components/lesson/Callout';
+import { Check } from '@/components/lesson/Check';
 
 ## How aligned are two vectors?
 
@@ -66,7 +71,9 @@ $$
 
 - Math: `$inline$` and `$$display$$` (KaTeX via `remark-math` + `rehype-katex`).
 - `<Callout targetInteractive="<id>">` ties prose to the Workbench item registered under that `id` in `interactives.tsx`. The id must match.
-- `<MathCode math="..." code={\`...\`} caption="..." />` pairs a KaTeX expression with a runnable code block.
+- `<MathCode math="..." code={\`...\`} caption="..." />` pairs a KaTeX expression with a code block.
+- `<Check question=... options=... answer=... explanation=... />` is a local, non-blocking knowledge check. It does not leave the device.
+- The closing "next lesson" sentence must name the next slug in `TRACKS`, not an older neighbor. The last lesson (`multimodal-transformers`) is the only one that closes the curriculum.
 
 ### `interactives.tsx`
 
@@ -89,12 +96,12 @@ Each entry becomes a Workbench item on the lesson page. The `id` is what `<Callo
 
 ## Sim components
 
-The `Component` field in each interactive points to a sim component in `components/sim/`. Sim conventions:
+The `Component` field points at a sim in `components/sim/`. Conventions:
 
-- `'use client'` directive at the top.
-- Wraps in `<SimFrame title onReset?>` from `components/sim/primitives/`.
-- Math imported from `lib/math/`, not redefined inline.
-- Visual primitives (`Slider`, `NumberInput`, `BarChart`, `Heatmap`, `VectorCanvas`) live under `components/sim/primitives/`.
+- This is a Vite SPA. Do not add a `'use client'` directive.
+- Wrap the figure in `<SimFrame title onReset?>` from `components/sim/primitives/`.
+- Import math from `lib/math/`. Do not reimplement it inside the component.
+- Visual primitives (`Slider`, `NumberInput`, `BarChart`, `Heatmap`, `VectorCanvas`, `LossLandscape`, `SimFrame`) live under `components/sim/primitives/`.
 
 See `components/sim/README.md` for the sim authoring conventions.
 
@@ -102,33 +109,41 @@ See `components/sim/README.md` for the sim authoring conventions.
 
 `concepts/graph.yaml` lists concept nodes and prerequisite edges. The `/map` route reads this file at build time. Each lesson is associated with one or more concept nodes.
 
+## Registration
+
+A new lesson is wired in three places, all keyed by the same slug:
+
+- `lib/lessons-meta.ts` — meta import, `manifest` entry, and the `TRACKS` slot.
+- `lib/lesson-manifest.ts` — interactives import and manifest entry.
+- `lib/lessons.ts` — dynamic MDX loader.
+
+`pnpm run validate:lessons` checks that every lesson directory has
+`meta.ts`, `interactives.tsx`, and `lesson.mdx`, and that the three
+registries name exactly those slugs.
+
 ## Validation
 
-`npm run lint:content` runs `scripts/lint-content.ts`, which checks:
-
-- Every lesson directory has both `meta.ts` and `interactives.tsx`.
-- `interactives.tsx` declares well-formed `id` fields (regex-scanned, no transpile).
-- `concepts/graph.yaml` has no dangling prereq edges and no cycles.
-
-For deeper checks (MDX parses, KaTeX renders, types match), use:
+From the repo root:
 
 ```bash
-npm run lint:content   # content-only fast checks
-npm test               # math + component tests under lib/math/
-npm run build          # full Next.js build (catches MDX/KaTeX errors)
+pnpm run validate:lessons
+pnpm --filter @workspace/tensor-dojo run test
+pnpm --filter @workspace/tensor-dojo run typecheck
+pnpm --filter @workspace/tensor-dojo run build
 ```
 
 ## Adding a new lesson
 
-1. Pick a slug and create `content/lessons/<slug>/`.
-2. Write `meta.ts` with a chosen `order`; bump every later lesson's `order` by 1.
-3. Write `interactives.tsx` and the sim component(s) it imports.
-4. Write `lesson.mdx`.
-5. Add the slug to the appropriate track in `lib/lessons-meta.ts` `TRACKS`.
-6. Add concept nodes/edges to `concepts/graph.yaml` if relevant.
-7. `npm run lint:content && npm test && npm run build`.
+1. Create `content/lessons/<slug>/` with `meta.ts`, `interactives.tsx`, and `lesson.mdx`.
+2. If the figure is new, add it under `components/sim/` and its math under `lib/math/` with a co-located test.
+3. Register the slug in `lessons-meta.ts`, `lesson-manifest.ts`, and `lessons.ts`.
+4. Slot the slug into the right track in `TRACKS`. That position is the reading order.
+5. Add concept nodes and edges in `concepts/graph.yaml`.
+6. Point the previous lesson's closing sentence at this one, and point this lesson at whoever is now next.
+7. Run the validation commands above.
 
 ## Resources
 
 - [Sim authoring conventions](../components/sim/README.md)
 - [Tracks definition](../lib/lessons-meta.ts)
+- [Curriculum overview](../../../../README.md)

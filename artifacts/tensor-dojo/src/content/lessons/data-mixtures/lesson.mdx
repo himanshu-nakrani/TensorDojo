@@ -31,4 +31,4 @@ Step **d_k** with the buttons, then toggle **1/√d_k scaling**. The spreading Q
 
 ## Recap
 
-The central idea is **Data mixtures**. The implementation detail matters because it changes what the model can learn, how much memory or compute the system needs, or how confidently we can interpret its behavior. Keep the equation visible, name the controlled variables, and treat every benchmark or safeguard as part of the model’s operating definition.
+The central idea is **data mixtures**: a weight $\pi_d$ is the chance the next example comes from domain $d$, so disk size and training exposure can disagree. Upweighting one domain feeds the evals that domain supports and starves the rest. The next lesson is **data deduplication** — copies inflate the raw token count without adding evidence.

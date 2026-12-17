@@ -31,4 +31,4 @@ Type a token in **Find nearest to**, then toggle **Show analogy**. Word tokens o
 
 ## Recap
 
-The central idea is **Multimodal transformers**. The implementation detail matters because it changes what the model can learn, how much memory or compute the system needs, or how confidently we can interpret its behavior. Keep the equation visible, name the controlled variables, and treat every benchmark or safeguard as part of the model’s operating definition.
+The central idea is **multimodal transformers**: a projection maps another modality's vectors into the language model's hidden size, and sharing a dimension is not yet sharing a meaning. Concatenation, cross-attention, and separate towers are different places for the streams to meet. This is the last lesson. The curriculum runs from the dot product through the systems that train and serve a model, and through the checks on what it is allowed to say.

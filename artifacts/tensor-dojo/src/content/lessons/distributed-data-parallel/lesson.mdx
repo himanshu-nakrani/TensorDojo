@@ -31,4 +31,4 @@ Hit **Re-run** and compare the three preset loss curves (default, diverges, no-s
 
 ## Recap
 
-The central idea is **Distributed data parallel**. The implementation detail matters because it changes what the model can learn, how much memory or compute the system needs, or how confidently we can interpret its behavior. Keep the equation visible, name the controlled variables, and treat every benchmark or safeguard as part of the model’s operating definition.
+The central idea is **distributed data parallel**: every worker holds the same weights, reads a different mini-batch, and all-reduces gradients so the replicas apply one update. The global batch is about $R$ times the local batch, and the learning rate has to be read against that global batch. The next lesson is **tensor parallelism** — split one matrix when a single replica no longer fits.

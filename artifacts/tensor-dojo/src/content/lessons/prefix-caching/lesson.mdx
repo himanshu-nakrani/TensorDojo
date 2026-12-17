@@ -31,4 +31,4 @@ Drag the **sequence-length** slider, then switch **log / linear** scale. Sequenc
 
 ## Recap
 
-The central idea is **Prefix caching**. The implementation detail matters because it changes what the model can learn, how much memory or compute the system needs, or how confidently we can interpret its behavior. Keep the equation visible, name the controlled variables, and treat every benchmark or safeguard as part of the model’s operating definition.
+The central idea is **prefix caching**: prefill writes the key/value states for the prompt, and a later request with that same prefix can skip the work. The cache key is the exact token sequence and model configuration; one changed token invalidates the suffix. The next track turns from serving to alignment: **reward models**, which turn a preference pair into a scalar.

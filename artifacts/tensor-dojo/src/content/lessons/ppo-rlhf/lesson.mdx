@@ -31,4 +31,4 @@ Press **Step** until one response’s probability pulls ahead. Preference-pair u
 
 ## Recap
 
-The central idea is **PPO for RLHF**. The implementation detail matters because it changes what the model can learn, how much memory or compute the system needs, or how confidently we can interpret its behavior. Keep the equation visible, name the controlled variables, and treat every benchmark or safeguard as part of the model’s operating definition.
+The central idea is **PPO for RLHF**: the update multiplies an advantage by the new-to-old probability ratio, then clips that ratio so one batch cannot rewrite the policy. A KL penalty toward the reference model is the other leash. The next lesson is **constitutional AI** — critique a draft against a written principle, then revise it.

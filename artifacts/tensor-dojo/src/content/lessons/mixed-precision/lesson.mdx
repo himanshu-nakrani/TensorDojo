@@ -119,7 +119,7 @@ The centerpiece shows a single floating-point value pushed through each of the t
 
 **The matmul uses bf16; the update uses fp32.** This is the entire mixed-precision recipe. The two formats serve different jobs: the matmul is bandwidth-bound on the activation/weight tensors (16-bit halves the traffic) and compute-bound on the tensor cores (16-bit doubles or quadruples throughput). The optimizer step touches one parameter at a time and runs millions of times over a training run; the accumulated error of doing it in 16-bit is what blows up models that try.
 
-**bf16 is the modern default.** Pure fp16 needs loss scaling; bf16 doesn't. The TPUs invented bf16, GPUs adopted it (Ampere onward), and the entire HuggingFace / DeepSpeed / Megatron training ecosystem now defaults to it. If you write a training script and don't specify a precision, the answer in 2025 is almost certainly bf16.
+**bf16 is the modern default.** Pure fp16 needs loss scaling; bf16 doesn't. The TPUs invented bf16, GPUs adopted it (Ampere onward), and the entire HuggingFace / DeepSpeed / Megatron training ecosystem now defaults to it. If you write a training script and don't specify a precision, the usual default is still bf16 for the matmul, with fp32 master weights. Newer GPUs also run the matmul in fp8 and still accumulate the update in higher precision.
 
 **Memory savings are real but not free.** Mixed precision halves the *activation* memory and halves the *gradient* memory. But the optimizer state (Adam $m$, $v$ in fp32) and the master weights (also fp32) stay at full size. So total training memory drops by maybe 40%, not 50%. The other ~40% comes from gradient checkpointing — the topic of the next lesson.
 

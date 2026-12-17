@@ -3,9 +3,9 @@
  *
  * The home page uses `lib/lessons-meta` (light) so it does not
  * pull in the interactive bundle. The MDX lesson components
- * themselves are loaded dynamically per-route in
- * `app/lessons/[slug]/page.tsx` so each lesson's HTML+JS chunk
- * is independent of the other ten.
+ * themselves are loaded dynamically per-route from
+ * `pages/LessonPage.tsx` so each lesson's chunk stays
+ * independent of the other seventy-nine.
  */
 import {
   getLessonMeta,
@@ -80,12 +80,11 @@ export const prevNext = lightPrevNext;
 
 /**
  * Dynamic MDX loaders. Each lesson's compiled MDX module is
- * loaded via `import()` from the lesson page route, so the 21
+ * loaded via `import()` from the lesson page, so the 80
  * lessons do not share a single fat chunk.
  *
- * The keys MUST match `LessonMeta.slug`. The values are the
- * server-side dynamic imports Next.js bundles into per-route
- * chunks.
+ * The keys MUST match `LessonMeta.slug`. The values are dynamic
+ * imports Vite bundles into per-route chunks.
  */
 export const mdxLessonLoaders: Readonly<
   Record<string, () => Promise<{ default: React.ComponentType }>>

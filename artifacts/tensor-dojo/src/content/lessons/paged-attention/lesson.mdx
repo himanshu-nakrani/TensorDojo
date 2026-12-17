@@ -31,4 +31,4 @@ Hit **Generate next** with the cache on, then switch to **Naive recompute**. Cac
 
 ## Recap
 
-The central idea is **Paged attention**. The implementation detail matters because it changes what the model can learn, how much memory or compute the system needs, or how confidently we can interpret its behavior. Keep the equation visible, name the controlled variables, and treat every benchmark or safeguard as part of the model’s operating definition.
+The central idea is **paged attention**: decoding appends a key and a value per token, per layer, per head, and a dense buffer sized for the longest request wastes the rest. Fixed-size blocks and a block table let a sequence claim and release memory without sliding one giant tensor. The next lesson is **prefix caching** — reuse the prefill when a later request starts with the same prompt.

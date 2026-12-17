@@ -31,4 +31,4 @@ Drag the two **k** sliders apart until the product is undefined, then match them
 
 ## Recap
 
-The central idea is **Tensor parallelism**. The implementation detail matters because it changes what the model can learn, how much memory or compute the system needs, or how confidently we can interpret its behavior. Keep the equation visible, name the controlled variables, and treat every benchmark or safeguard as part of the model’s operating definition.
+The central idea is **tensor parallelism**: splitting $W$ by columns gives each device a slice of the output, and splitting by rows requires a reduction of partial sums. The product is the same; the communication edges are new. The next lesson is **pipeline parallelism** — split the stack of layers instead of one matrix.

@@ -31,4 +31,4 @@ Toggle **Residual 1** / **LN 1**, then drag **block depth**. Sequential stages o
 
 ## Recap
 
-The central idea is **Pipeline parallelism**. The implementation detail matters because it changes what the model can learn, how much memory or compute the system needs, or how confidently we can interpret its behavior. Keep the equation visible, name the controlled variables, and treat every benchmark or safeguard as part of the model’s operating definition.
+The central idea is **pipeline parallelism**: each stage owns a range of layers, and microbatches let those stages work at the same time. Warmup and cooldown still leave bubbles, and equal layer counts do not mean equal stage time. The next lesson is **ZeRO and FSDP** — shard optimizer state, gradients, and parameters instead of replicating them.
